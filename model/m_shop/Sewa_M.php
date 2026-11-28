@@ -136,4 +136,18 @@ class Sewa_M extends Model
 
         return $sql->get_result()->fetch_all(MYSQLI_ASSOC);
     }
+
+    public function HapusDtKeranjang($no_plat, $kode_sewa)
+    {
+        $dtmobil = $this->db->prepare(
+            "DELETE FROM pilih WHERE no_plat = ? AND kode_sewa = ?"
+        );
+
+        $dtmobil->bind_param("ss", $no_plat, $kode_sewa);
+        $hasil = $dtmobil->execute();
+
+        $dtmobil->close();
+
+        return $hasil;
+    }
 }
