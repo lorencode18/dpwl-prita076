@@ -66,17 +66,27 @@ class Sewa_C extends Controller
 
     public function keranjang()
     {
-        $this->Sewa_M = $this->load->model('m_shop/Sewa_M');
-
         $email = $this->session->userdata('EmailPlg');
+        if (!$email) {
+            echo "<script>
+            alert('silakan login terlebih dahulu!');
+            window.location.href = '" . base_url('login') . "';
+            </script>";
+            exit;
+        }
 
-        $data['datakeranjang'] = $this->Sewa_M->DtKeranjang($email);
+        $sewa = $this->load->model('m_shop/Sewa_M');
+        $datakeranjang = $sewa->DTKeranjang($email);
+        $data = [
+            'datakeranjang' => $datakeranjang
+        ];
 
-        $data['dtkeranjang'] = $this->Sewa_M->DataKeranjang($email);
-
-        $this->load->view('layoutshop/headershop');
-        $this->load->view('layoutshop/menushop', $data);
-        $this->load->view('v_master_Shop/keranjang_view', $data);
+        $cekdata = $this->load->model('m_shop/Sewa_M'); //cari data keranjang
+        $dt['dtkeranjang'] = $cekdata->cek($this->session->userdata('EmailPlg'));
+        $data['pesan'] = $this->session->set_flashdata('pesan');
+        $this->load->view('layoutshop/header_shop', $dt);
+        $this->load->view('layoutshop/menu_shop');
+        $this->load->view('m_master_Shop/keranjang_view', $data);
         $this->load->view('layoutshop/footershop');
     }
 
