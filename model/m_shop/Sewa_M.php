@@ -107,6 +107,21 @@ class Sewa_M extends Model
         return $data ? $data['jumlah'] : 0;
     }
 
+    public function cek($email)
+    {
+        $sql = $this->db->prepare(
+            "SELECT * FROM sewa
+            WHERE user_plg = ?
+            AND status_sewa = 'Keranjang'"
+        );
+
+        $sql->bind_param("s", $email);
+        $sql->execute();
+
+        $hasil = $sql->get_result();
+        return $hasil->fetch_assoc();
+    }
+
         // Mengambil detail data keranjang
     public function DtKeranjang($email)
     {
