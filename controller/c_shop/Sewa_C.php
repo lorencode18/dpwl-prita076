@@ -79,4 +79,22 @@ class Sewa_C extends Controller
         $this->load->view('v_master_Shop/keranjang_view', $data);
         $this->load->view('layoutshop/footershop');
     }
+
+    public function hapus($parameter)
+    {
+        $data = explode('|', $parameter);
+        $no_plat = $data[0];
+        $kode_sewa = $data[1];
+
+        $mobil = $this->load->model('m_shop/Sewa_M');
+        $hapus = $mobil->HapusDtKeranjang($no_plat, $kode_sewa);
+
+        if ($hapus) {
+            echo "<script>alert('Data mobil dikeranjang berhasil dihapus!');
+            window.location.href = '" . base_url('Sewa_C/keranjang') . "';
+            </script>";
+        } else {
+            echo "<script>alert('Data mobil dikeranjang gagal dihapus!');window.history.back();</script>";
+        }
+    }
 }
