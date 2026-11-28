@@ -14,7 +14,7 @@ $segment = explode('/', $url);
 //$controller = $segment[0] ?? $route['default_controller'];
 //$method     = $segment[1] ?? 'index';
 $method  = $segment[1] ?? 'index';
-$parameter  = $segment[2] ?? null;
+$parameter = $segment[2] ?? ($_POST['kode_sewa'] ?? null);
 
 //$controllerName = ucfirst($controller);
 $controllerName = ucfirst($segment[0]);
