@@ -106,4 +106,34 @@ class Sewa_M extends Model
 
         return $data ? $data['jumlah'] : 0;
     }
+
+        // Mengambil detail data keranjang
+    public function DtKeranjang($email)
+    {
+        $sql = $this->db->prepare(
+            "SELECT
+                sewa.kode_sewa,
+                sewa.tgl_mulai,
+                sewa.tgl_selesai,
+                sewa.wkt_ambil,
+                sewa.status_sewa,
+                pilih.no_plat,
+                pilih.hrg_sewa AS hrg_hari,
+                pilih.n_hari,
+                mobil.nm_mobil,
+                mobil.ft_depan
+            FROM sewa
+            INNER JOIN pilih
+                ON sewa.kode_sewa = pilih.kode_sewa
+            INNER JOIN mobil
+                ON pilih.no_plat = mobil.no_plat
+            WHERE sewa.user_plg = ?
+            AND sewa.status_sewa = 'Keranjang'"
+        );
+
+        $sql->bind_param("s", $email);
+        $sql->execute();
+
+        return $sql->get_result()->fetch_all(MYSQLI_ASSOC);
+    }
 }

@@ -63,4 +63,20 @@ class Sewa_C extends Controller
             exit;
         }
     }
+
+    public function keranjang()
+    {
+        $this->Sewa_M = $this->load->model('m_shop/Sewa_M');
+
+        $email = $this->session->userdata('EmailPlg');
+
+        $data['datakeranjang'] = $this->Sewa_M->DtKeranjang($email);
+
+        $data['dtkeranjang'] = $this->Sewa_M->DataKeranjang($email);
+
+        $this->load->view('layoutshop/headershop');
+        $this->load->view('layoutshop/menushop', $data);
+        $this->load->view('v_master_Shop/keranjang_view', $data);
+        $this->load->view('layoutshop/footershop');
+    }
 }

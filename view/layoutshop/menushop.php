@@ -50,8 +50,8 @@
     <script src="<?= base_url('assets/') ?>lib/owlcarousel/owl.carousel.min.js"></script>
 
     <!-- Contact Javascript File -->
-    <script src="mail/jqBootstrapValidation.min.js"></script>
-    <script src="mail/contact.js"></script>
+    <script src="<?= base_url('assets/') ?>mail/jqBootstrapValidation.min.js"></script>
+    <script src="<?= base_url('assets/') ?>mail/contact.js"></script>
 
     <!-- Template Javascript -->
     <script src="<?= base_url('assets/') ?>js/main.js"></script>
