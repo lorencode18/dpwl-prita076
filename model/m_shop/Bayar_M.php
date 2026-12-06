@@ -1,3 +1,4 @@
+
 <?php
 class Bayar_M extends Model
 {
@@ -62,8 +63,8 @@ class Bayar_M extends Model
                 pilih.no_plat,
                 pilih.hrg_sewa,
                 pilih.n_hari,
-                penyewa.nm_lngkp076,
-                penyewa.no_hp076,
+                penyewa.nm_lngkp076 AS nm_lngkp,
+                penyewa.no_hp076 AS no_hp,
                 mobil.nm_mobil
             FROM sewa
             INNER JOIN pilih
