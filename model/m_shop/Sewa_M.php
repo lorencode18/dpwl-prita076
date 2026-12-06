@@ -230,4 +230,43 @@ class Sewa_M extends Model
         $stmt->close();
         return $hasil;
     }
+
+    // Verifikasi transaksi oleh admin
+    public function verifikasi($kode_sewa)
+    {
+        $sql = $this->db->prepare(
+            "UPDATE sewa
+             SET status_sewa = 'Verifikasi'
+             WHERE kode_sewa = ?
+             AND status_sewa = 'Diajukan'"
+        );
+
+        $sql->bind_param("s", $kode_sewa);
+        $sql->execute();
+
+        $hasil = $sql->affected_rows > 0;
+        $sql->close();
+
+        return $hasil;
+    }
+
+    // Membatalkan verifikasi transaksi
+    public function batalverifikasi($kode_sewa)
+    {
+        $sql = $this->db->prepare(
+            "UPDATE sewa
+             SET status_sewa = 'Diajukan'
+             WHERE kode_sewa = ?
+             AND status_sewa = 'Verifikasi'"
+        );
+
+        $sql->bind_param("s", $kode_sewa);
+        $sql->execute();
+
+        $hasil = $sql->affected_rows > 0;
+        $sql->close();
+
+        return $hasil;
+    }
+
 }
