@@ -1,3 +1,4 @@
+
 <?php
 class Bayar_C extends Controller
 {
@@ -17,7 +18,12 @@ class Bayar_C extends Controller
         $sewa = $this->load->model('m_shop/Bayar_M');
 
         $dt['dtsewa'] = $sewa->daftarPembayaran($email);
-        $dt['dtbayar'] = $sewa->databyr($email);
+        $dt['dtkeranjang'] = $cekdata->DataKeranjang(
+            $this->session->userdata('EmailPlg')
+        );
+
+        $dt['EmPlg'] = $this->session->userdata('EmailPlg');
+        $dt['NmPlg'] = $this->session->userdata('NmPlg');
 
         $this->load->view('layoutshop/headershop', $dt);
         $this->load->view('layoutshop/menushop');
@@ -30,7 +36,6 @@ class Bayar_C extends Controller
     {
         // Cek login pelanggan
         $email = $this->session->userdata('EmailPlg');
-
         if (!$email) {
             echo "<script>
                 alert('Silakan login terlebih dahulu!');
@@ -42,11 +47,18 @@ class Bayar_C extends Controller
         $cekdata = $this->load->model('m_shop/Sewa_M');
         $sewa = $this->load->model('m_shop/Bayar_M');
 
-        $dt['kdbay'] = $sewa->buat_kode_bayar();
-        $dt['dtbayar'] = $sewa->databyr($email);
+        $dt['kdbyr'] = $sewa->buat_kode_bayar();
+        $dt['dtbayar'] = $sewa->databyr($kode_sewa, $email);
+
+        if (empty($dt['dtbayar'])) {
+            echo "<script>
+                alert('Data transaksi tidak ditemukan!');
+                window.history.back();
+            </script>";
+            exit;
+        }
 
         $total = 0;
-
         foreach ($dt['dtbayar'] as $row) {
             $total = $total + ($row['hrg_sewa'] * $row['n_hari']);
         }

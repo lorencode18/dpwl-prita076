@@ -50,7 +50,9 @@ class Bayar_M extends Model
         return 'BY' . str_pad($nomor, 5, '0', STR_PAD_LEFT);
     }
 
-    public function databyr($email)
+
+
+    public function databyr($kode_sewa, $email)
     {
         $stmt = $this->db->prepare(
             "SELECT
@@ -63,8 +65,8 @@ class Bayar_M extends Model
                 pilih.no_plat,
                 pilih.hrg_sewa,
                 pilih.n_hari,
-                penyewa.nm_lngkp076 AS nm_lngkp,
-                penyewa.no_hp076 AS no_hp,
+                penyewa.nm_lngkp076,
+                penyewa.no_hp076,
                 mobil.nm_mobil
             FROM sewa
             INNER JOIN pilih
@@ -73,12 +75,12 @@ class Bayar_M extends Model
                 ON sewa.user_plg = penyewa.user_plg076
             INNER JOIN mobil
                 ON pilih.no_plat = mobil.no_plat
-            WHERE sewa.user_plg = ?
-            AND sewa.status_sewa = 'Verifikasi'
-            ORDER BY sewa.kode_sewa DESC"
+            WHERE sewa.kode_sewa = ?
+            AND sewa.user_plg = ?
+            AND sewa.status_sewa = 'Verifikasi'"
         );
 
-        $stmt->bind_param("s", $email);
+        $stmt->bind_param("ss", $kode_sewa, $email);
         $stmt->execute();
 
         $hasil = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);

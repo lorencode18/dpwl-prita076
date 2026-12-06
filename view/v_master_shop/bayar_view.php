@@ -19,7 +19,7 @@
                                 <td width="40%">Kode Sewa</td>
                                 <td>
                                     <strong>
-                                        <?= htmlspecialchars($kdbyr) ?>
+                                        <?= htmlspecialchars($dtbayar[0]['kode_sewa']) ?>
                                     </strong>
                                 </td>
                             </tr>
@@ -90,14 +90,16 @@
                                 biaya sewa sesuai nominal yang tertera.
                             </p>
                             <p class="mb-0 mt-2">
-                                No. Rek Mandiri : 160982983878.
+                                Informasi rekening tujuan dapat ditampilkan
+                                di bagian ini sesuai rekening resmi penyedia rental.
                             </p>
                         </div>
-                        <form action="<?= base_url('Sewa_C/simpanPembayaran/' . $dtbayar['kode_sewa']) ?>" method="POST"
+                        <form
+                            action="<?= base_url('Sewa_C/simpanPembayaran/' . $dtbayar[0]['kode_sewa']) ?>"
+                            method="POST"
                             enctype="multipart/form-data">
                             <div class="form-group">
                                 <label>Nominal Pembayaran DP</label>
-                                <input type="text" class="form-control" value="<?= $kdbyr ?>" hidden>
                                 <input type="text"
                                     class="form-control"
                                     value="Rp <?= number_format($dp, 0, ',', '.') ?>"

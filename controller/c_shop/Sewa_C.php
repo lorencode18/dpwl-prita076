@@ -197,22 +197,20 @@ class Sewa_C extends Controller
         }
     }
 
-
-
-    // Menampilkan data sewa untuk admin
     public function data_sewa()
     {
         $model = $this->load->model('m_shop/Sewa_M');
 
         $data['datasewa'] = $model->data_sewa_admin();
 
-        $this->load->view('layout/header');
-        $this->load->view('layout/sidebar');
+        $data['nm_user'] = explode('@', $this->session->userdata('emailuser'))[0];
+
+        $this->load->view('layout/header', $data);
+        $this->load->view('layout/sidebar', $data);
         $this->load->view('v_master/sewaview', $data);
         $this->load->view('layout/footer');
     }
 
-    // Proses verifikasi transaksi
     public function verifikasi($kode_sewa)
     {
         $model = $this->load->model('m_shop/Sewa_M');
@@ -232,7 +230,6 @@ class Sewa_C extends Controller
         }
     }
 
-    // Proses batal verifikasi transaksi
     public function batalverifikasi($kode_sewa)
     {
         $model = $this->load->model('m_shop/Sewa_M');
