@@ -269,4 +269,41 @@ class Sewa_M extends Model
         return $hasil;
     }
 
+
+    // Mengambil daftar transaksi untuk admin
+    public function data_sewa_admin()
+    {
+        $sql = $this->db->prepare(
+            "SELECT
+                s.kode_sewa,
+                s.tgl_mulai,
+                s.tgl_selesai,
+                s.wkt_ambil,
+                s.status_sewa,
+                s.user_plg,
+                GROUP_CONCAT(
+                    CONCAT(m.no_plat, ' - ', m.nm_mobil)
+                    SEPARATOR ', '
+                ) AS mobil_disewa
+            FROM sewa s
+            INNER JOIN pilih p
+                ON s.kode_sewa = p.kode_sewa
+            INNER JOIN mobil m
+                ON p.no_plat = m.no_plat
+            WHERE s.status_sewa IN ('Diajukan', 'Verifikasi')
+            GROUP BY
+                s.kode_sewa,
+                s.tgl_mulai,
+                s.tgl_selesai,
+                s.wkt_ambil,
+                s.status_sewa,
+                s.user_plg
+            ORDER BY s.tgl_mulai DESC"
+        );
+
+        $sql->execute();
+
+        return $sql->get_result()->fetch_all(MYSQLI_ASSOC);
+    }
+
 }

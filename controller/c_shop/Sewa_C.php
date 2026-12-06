@@ -196,4 +196,60 @@ class Sewa_C extends Controller
             </script>";
         }
     }
+
+
+
+    // Menampilkan data sewa untuk admin
+    public function data_sewa()
+    {
+        $model = $this->load->model('m_shop/Sewa_M');
+
+        $data['datasewa'] = $model->data_sewa_admin();
+
+        $this->load->view('layout/header');
+        $this->load->view('layout/sidebar');
+        $this->load->view('v_master/sewaview', $data);
+        $this->load->view('layout/footer');
+    }
+
+    // Proses verifikasi transaksi
+    public function verifikasi($kode_sewa)
+    {
+        $model = $this->load->model('m_shop/Sewa_M');
+
+        $hasil = $model->verifikasi($kode_sewa);
+
+        if ($hasil) {
+            echo "<script>
+                alert('Transaksi berhasil diverifikasi!');
+                window.location.href = '" . base_url('Sewa_C/data_sewa') . "';
+            </script>";
+        } else {
+            echo "<script>
+                alert('Verifikasi gagal! Periksa status transaksi.');
+                window.location.href = '" . base_url('Sewa_C/data_sewa') . "';
+            </script>";
+        }
+    }
+
+    // Proses batal verifikasi transaksi
+    public function batalverifikasi($kode_sewa)
+    {
+        $model = $this->load->model('m_shop/Sewa_M');
+
+        $hasil = $model->batalverifikasi($kode_sewa);
+
+        if ($hasil) {
+            echo "<script>
+                alert('Verifikasi transaksi berhasil dibatalkan!');
+                window.location.href = '" . base_url('Sewa_C/data_sewa') . "';
+            </script>";
+        } else {
+            echo "<script>
+                alert('Batal verifikasi gagal! Periksa status transaksi.');
+                window.location.href = '" . base_url('Sewa_C/data_sewa') . "';
+            </script>";
+        }
+    }
+
 }
