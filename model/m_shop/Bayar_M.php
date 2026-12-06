@@ -62,13 +62,14 @@ class Bayar_M extends Model
                 pilih.no_plat,
                 pilih.hrg_sewa,
                 pilih.n_hari,
-                penyewa.nm_penyewa,
+                penyewa.nm_lngkp076,
+                penyewa.no_hp076,
                 mobil.nm_mobil
             FROM sewa
             INNER JOIN pilih
                 ON sewa.kode_sewa = pilih.kode_sewa
             INNER JOIN penyewa
-                ON sewa.user_plg = penyewa.user_plg
+                ON sewa.user_plg = penyewa.user_plg076
             INNER JOIN mobil
                 ON pilih.no_plat = mobil.no_plat
             WHERE sewa.user_plg = ?

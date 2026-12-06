@@ -17,9 +17,7 @@ class Bayar_C extends Controller
         $sewa = $this->load->model('m_shop/Bayar_M');
 
         $dt['dtsewa'] = $sewa->daftarPembayaran($email);
-        $dt['dtkeranjang'] = $cekdata->DataKeranjang(
-            $this->session->userdata('EmailPlg')
-        );
+        $dt['dtbayar'] = $sewa->databyr($email);
 
         $this->load->view('layoutshop/headershop', $dt);
         $this->load->view('layoutshop/menushop');
@@ -45,9 +43,7 @@ class Bayar_C extends Controller
         $sewa = $this->load->model('m_shop/Bayar_M');
 
         $dt['kdbay'] = $sewa->buat_kode_bayar();
-        $dt['dtbayar'] = $sewa->databayar(
-            $this->session->userdata('EmailPlg')
-        );
+        $dt['dtbayar'] = $sewa->databyr($email);
 
         $total = 0;
 
