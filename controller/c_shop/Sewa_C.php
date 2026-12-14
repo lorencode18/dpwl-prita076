@@ -81,8 +81,8 @@ class Sewa_C extends Controller
             'datakeranjang' => $datakeranjang
         ];
 
-        $cekdata = $this->load->model('m_shop/Sewa_M'); //cari data keranjang
-        $dt['dtkeranjang'] = $cekdata->cek($this->session->userdata('EmailPlg'));
+        $cekdata = $this->load->model('m_shop/Sewa_M');
+        $dt['dtkeranjang'] = $cekdata->DataKeranjang($email);
         $data['pesan'] = $this->session->set_flashdata('pesan');
         $this->load->view('layoutshop/headershop', $dt);
         $this->load->view('layoutshop/menushop');
