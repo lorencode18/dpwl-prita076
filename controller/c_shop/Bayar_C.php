@@ -1,4 +1,3 @@
-
 <?php
 class Bayar_C extends Controller
 {

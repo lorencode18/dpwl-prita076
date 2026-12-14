@@ -1,7 +1,7 @@
 
 <?php
 class Bayar_M extends Model
-{
+{ 
     public function daftarPembayaran($email)
     {
         $stmt = $this->db->prepare(
@@ -23,7 +23,7 @@ class Bayar_M extends Model
             INNER JOIN mobil
                 ON pilih.no_plat = mobil.no_plat
             WHERE sewa.user_plg = ?
-            AND sewa.status_sewa = 'Verifikasi'
+            AND sewa.status_sewa IN ('Diajukan', 'Verifikasi')
             ORDER BY sewa.kode_sewa DESC"
         );
 

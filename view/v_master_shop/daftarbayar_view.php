@@ -33,10 +33,20 @@
                                 <td><?= date('d-m-Y', strtotime($row['tgl_selesai'])) ?></td>
                                 <td><?= htmlspecialchars($row['status_sewa']) ?></td>
                                 <td>
-                                    <a href="<?= base_url('Bayar_C/pembayaran/' . $row['kode_sewa']) ?>"
-                                       class="btn btn-success btn-sm">
-                                        Pembayaran
-                                    </a>
+                                    <?php if ($row['status_sewa'] == 'Diajukan') { ?>
+
+                                        <button type="button" class="btn btn-secondary btn-sm" disabled>
+                                            Menunggu Verifikasi
+                                        </button>
+
+                                    <?php } elseif ($row['status_sewa'] == 'Verifikasi') { ?>
+
+                                        <a href="<?= base_url('Bayar_C/pembayaran/' . $row['kode_sewa']) ?>"
+                                        class="btn btn-success btn-sm">
+                                            Pembayaran
+                                        </a>
+
+                                    <?php } ?>
                                 </td>
                             </tr>
                         <?php } ?>
