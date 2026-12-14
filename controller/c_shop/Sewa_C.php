@@ -34,6 +34,16 @@ class Sewa_C extends Controller
         //Data detail
             $hrgmobil = $this->load->model('m_master/Mobil_M');
             $smbilhrg = $hrgmobil->detailmobil($no_plat);
+            // Validasi status ketersediaan mobil
+            if (!$smbilhrg || $smbilhrg['status_unit'] != 'Tersedia') {
+
+                echo "<script>
+                    alert('Mohon maaf, mobil sudah tidak tersedia!');
+                    window.location.href = '" . base_url('shopping') . "';
+                </script>";
+
+                exit;
+            }
             $data_pilih = [
                 'kode_sewa' => $kode,
                 'no_plat' => $no_plat,
@@ -266,27 +276,26 @@ class Sewa_C extends Controller
         $this->load->view('layout/footer');
     }
 
+
     public function verifikasi_pembayaran($kode_bayar)
     {
         $model = $this->load->model('m_shop/Bayar_M');
 
-        $model->ubah_status_pembayaran(
+        $hasil = $model->ubah_status_pembayaran(
             $kode_bayar,
             'Verifikasi'
         );
 
-        header("Location: " . base_url('Sewa_C/data_pembayaran'));
-    }
-
-    public function tolak_pembayaran($kode_bayar)
-    {
-        $model = $this->load->model('m_shop/Bayar_M');
-
-        $model->ubah_status_pembayaran(
-            $kode_bayar,
-            'Ditolak'
-        );
-
-        header("Location: " . base_url('Sewa_C/data_pembayaran'));
+        if ($hasil) {
+            echo "<script>
+                alert('Pembayaran berhasil diverifikasi!');
+                window.location.href = '" . base_url('Sewa_C/data_pembayaran') . "';
+            </script>";
+        } else {
+            echo "<script>
+                alert('Verifikasi pembayaran gagal!');
+                window.location.href = '" . base_url('Sewa_C/data_pembayaran') . "';
+            </script>";
+        }
     }
 }

@@ -161,18 +161,78 @@ class Bayar_M extends Model
         return $hasil->fetch_all(MYSQLI_ASSOC);
     }
 
+
     public function ubah_status_pembayaran($kode_bayar, $status)
     {
-        $stmt = $this->db->prepare(
-            "UPDATE bayar
-            SET sttus_byr = ?, tgl_wkt_ver = NOW()
-            WHERE kode_bayar = ?"
-        );
+        $this->db->begin_transaction();
 
-        $stmt->bind_param("ss", $status, $kode_bayar);
-        $hasil = $stmt->execute();
-        $stmt->close();
+        try {
+            $stmt = $this->db->prepare(
+                "SELECT kode_sewa
+                FROM bayar
+                WHERE kode_bayar = ?
+                AND sttus_byr = 'Menunggu'"
+            );
 
-        return $hasil;
+            $stmt->bind_param("s", $kode_bayar);
+            $stmt->execute();
+
+            $data = $stmt->get_result()->fetch_assoc();
+            $stmt->close();
+
+            if (!$data) {
+                $this->db->rollback();
+                return false;
+            }
+
+            $kode_sewa = $data['kode_sewa'];
+
+            $stmt = $this->db->prepare(
+                "UPDATE bayar
+                SET sttus_byr = ?, tgl_wkt_ver = NOW()
+                WHERE kode_bayar = ?
+                AND sttus_byr = 'Menunggu'"
+            );
+
+            $stmt->bind_param("ss", $status, $kode_bayar);
+            $stmt->execute();
+
+            if ($stmt->affected_rows == 0) {
+                $stmt->close();
+                $this->db->rollback();
+                return false;
+            }
+
+            $stmt->close();
+
+            if ($status == 'Verifikasi') {
+
+                $stmt = $this->db->prepare(
+                    "UPDATE mobil
+                    INNER JOIN pilih
+                    ON mobil.no_plat = pilih.no_plat
+                    SET mobil.status_unit = 'Tidak Tersedia'
+                    WHERE pilih.kode_sewa = ?"
+                );
+
+                $stmt->bind_param("s", $kode_sewa);
+                $stmt->execute();
+
+                if ($stmt->affected_rows == 0) {
+                    $stmt->close();
+                    $this->db->rollback();
+                    return false;
+                }
+
+                $stmt->close();
+            }
+
+            $this->db->commit();
+            return true;
+
+        } catch (Exception $e) {
+            $this->db->rollback();
+            return false;
+        }
     }
 }

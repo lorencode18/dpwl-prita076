@@ -80,7 +80,7 @@
                     <tr>
                         <td class="py-1 font-weight-normal">Status Unit</td>
                         <td class="py-1">:
-                            <span class="badge badge-success"><?= $mobil['status_unit'] ?></span>
+                            <span class="badge badge-danger"><?= $mobil['status_unit'] ?></span>
                         </td>
                     </tr>
                 </table>
@@ -93,7 +93,8 @@
                     </p>
                 </div>
                 <div class="d-flex align-items-center pt-1">
-                    <a href="" class="btn btn-primary btn-sm px-3 py-2 mr-2">
+                    <a href="<?= base_url('Sewa_C/simpan/' . $mobil['no_plat']); ?>"
+                        class="btn btn-primary btn-sm px-3 py-2 mr-2">
                         <i class="fas fa-shopping-cart mr-1"></i>
                         Pilih Sewa
                     </a>
