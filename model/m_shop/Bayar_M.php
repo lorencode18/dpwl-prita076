@@ -16,12 +16,25 @@ class Bayar_M extends Model
                 pilih.hrg_sewa,
                 pilih.n_hari,
                 mobil.nm_mobil,
-                mobil.ft_depan
+                mobil.ft_depan,
+                bayar.kode_bayar,
+                bayar.sttus_byr,
+                bayar.nominal,
+                bayar.ft_byr,
+                bayar.tgl_wkt_byr
             FROM sewa
             INNER JOIN pilih
                 ON sewa.kode_sewa = pilih.kode_sewa
             INNER JOIN mobil
                 ON pilih.no_plat = mobil.no_plat
+            LEFT JOIN bayar
+                ON bayar.kode_bayar = (
+                    SELECT b.kode_bayar
+                    FROM bayar b
+                    WHERE b.kode_sewa = sewa.kode_sewa
+                    ORDER BY b.tgl_wkt_byr DESC, b.kode_bayar DESC
+                    LIMIT 1
+                )
             WHERE sewa.user_plg = ?
             AND sewa.status_sewa IN ('Diajukan', 'Verifikasi')
             ORDER BY sewa.kode_sewa DESC"
@@ -146,5 +159,20 @@ class Bayar_M extends Model
         $hasil = $this->db->query($sql);
 
         return $hasil->fetch_all(MYSQLI_ASSOC);
+    }
+
+    public function ubah_status_pembayaran($kode_bayar, $status)
+    {
+        $stmt = $this->db->prepare(
+            "UPDATE bayar
+            SET sttus_byr = ?, tgl_wkt_ver = NOW()
+            WHERE kode_bayar = ?"
+        );
+
+        $stmt->bind_param("ss", $status, $kode_bayar);
+        $hasil = $stmt->execute();
+        $stmt->close();
+
+        return $hasil;
     }
 }

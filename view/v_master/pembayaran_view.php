@@ -27,6 +27,7 @@
                                 <th>Nominal</th>
                                 <th>Bukti Transfer</th>
                                 <th>Status</th>
+                                <th>Aksi</th>
                             </tr>
                         </thead>
 
@@ -116,8 +117,31 @@
 
                                             <?php endif; ?>
                                         </td>
-                                    </tr>
-                                <?php endforeach; ?>
+
+                                        <td>
+                                            <?php if ($row['sttus_byr'] == 'Menunggu') : ?>
+
+                                                <a href="<?= base_url('Sewa_C/verifikasi_pembayaran/' . $row['kode_bayar']); ?>"
+                                                class="btn btn-success btn-sm"
+                                                onclick="return confirm('Verifikasi pembayaran ini?')">
+                                                    <i class="fas fa-check"></i> Verifikasi
+                                                </a>
+
+                                                <a href="<?= base_url('Sewa_C/tolak_pembayaran/' . $row['kode_bayar']); ?>"
+                                                class="btn btn-danger btn-sm"
+                                                onclick="return confirm('Tolak bukti pembayaran ini?')">
+                                                    <i class="fas fa-times"></i> Tolak
+                                                </a>
+
+                                            <?php else : ?>
+
+                                                <span class="text-muted">Sudah diperiksa</span>
+
+                                            <?php endif; ?>
+                                        </td>
+
+                                        </tr>
+                                        <?php endforeach; ?>
 
                             <?php else : ?>
 

@@ -265,4 +265,28 @@ class Sewa_C extends Controller
         $this->load->view('v_master/pembayaran_view', $data);
         $this->load->view('layout/footer');
     }
+
+    public function verifikasi_pembayaran($kode_bayar)
+    {
+        $model = $this->load->model('m_shop/Bayar_M');
+
+        $model->ubah_status_pembayaran(
+            $kode_bayar,
+            'Verifikasi'
+        );
+
+        header("Location: " . base_url('Sewa_C/data_pembayaran'));
+    }
+
+    public function tolak_pembayaran($kode_bayar)
+    {
+        $model = $this->load->model('m_shop/Bayar_M');
+
+        $model->ubah_status_pembayaran(
+            $kode_bayar,
+            'Ditolak'
+        );
+
+        header("Location: " . base_url('Sewa_C/data_pembayaran'));
+    }
 }
