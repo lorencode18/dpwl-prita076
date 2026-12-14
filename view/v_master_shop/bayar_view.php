@@ -95,7 +95,7 @@
                             </p>
                         </div>
                         <form
-                            action="<?= base_url('Sewa_C/simpanPembayaran/' . $dtbayar[0]['kode_sewa']) ?>"
+                             action="<?= base_url('Bayar_C/kirimBukti/' . $dtbayar[0]['kode_sewa']) ?>"
                             method="POST"
                             enctype="multipart/form-data">
                             <div class="form-group">

@@ -249,4 +249,20 @@ class Sewa_C extends Controller
         }
     }
 
+    public function data_pembayaran()
+    {
+        $model = $this->load->model('m_shop/Bayar_M');
+
+        $data['datapembayaran'] = $model->data_pembayaran_admin();
+
+        $data['nm_user'] = explode(
+            '@',
+            $this->session->userdata('emailuser')
+        )[0];
+
+        $this->load->view('layout/header', $data);
+        $this->load->view('layout/sidebar', $data);
+        $this->load->view('v_master/pembayaran_view', $data);
+        $this->load->view('layout/footer');
+    }
 }

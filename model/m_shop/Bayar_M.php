@@ -50,8 +50,6 @@ class Bayar_M extends Model
         return 'BY' . str_pad($nomor, 5, '0', STR_PAD_LEFT);
     }
 
-
-
     public function databyr($kode_sewa, $email)
     {
         $stmt = $this->db->prepare(
@@ -88,5 +86,65 @@ class Bayar_M extends Model
         $stmt->close();
 
         return $hasil;
+    }
+
+    public function simpanPembayaran($kode_bayar, $ft_byr, $nominal, $kode_sewa)
+    {
+        $stmt = $this->db->prepare(
+            "INSERT INTO bayar
+            (
+                kode_bayar,
+                tgl_wkt_byr,
+                ft_byr,
+                mtode_byr,
+                jns_byr,
+                nominal,
+                sttus_byr,
+                tgl_wkt_ver,
+                kode_sewa
+            )
+            VALUES (?, NOW(), ?, 'Transfer Bank', 'DP', ?, 'Menunggu', NULL, ?)"
+        );
+
+        $stmt->bind_param(
+            "ssds",
+            $kode_bayar,
+            $ft_byr,
+            $nominal,
+            $kode_sewa
+        );
+
+        $hasil = $stmt->execute();
+
+        $stmt->close();
+
+        return $hasil;
+    }
+
+    public function data_pembayaran_admin()
+    {
+        $sql = "SELECT
+                    bayar.kode_bayar,
+                    bayar.tgl_wkt_byr,
+                    bayar.ft_byr,
+                    bayar.mtode_byr,
+                    bayar.jns_byr,
+                    bayar.nominal,
+                    bayar.sttus_byr,
+                    bayar.tgl_wkt_ver,
+                    bayar.kode_sewa,
+                    penyewa.nm_lngkp076,
+                    penyewa.no_hp076,
+                    sewa.user_plg
+                FROM bayar
+                INNER JOIN sewa
+                    ON bayar.kode_sewa = sewa.kode_sewa
+                INNER JOIN penyewa
+                    ON sewa.user_plg = penyewa.user_plg076
+                ORDER BY bayar.tgl_wkt_byr DESC";
+
+        $hasil = $this->db->query($sql);
+
+        return $hasil->fetch_all(MYSQLI_ASSOC);
     }
 }
