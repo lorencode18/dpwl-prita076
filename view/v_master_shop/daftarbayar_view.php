@@ -1,144 +1,143 @@
 
-<div class="container-fluid py-5">
-    <div class="container">
-        <div class="text-center mb-4">
-            <h2 class="font-weight-bold">Daftar Pembayaran</h2>
-            <p class="text-muted">
-                Silakan pilih transaksi sewa yang akan dibayar.
-            </p>
+<div class="content-wrapper">
+
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-12">
+                    <h2>DAFTAR PEMBAYARAN</h2>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <div class="table-responsive">
-            <table class="table table-bordered table-hover">
-                <thead class="bg-primary text-white">
-                    <tr>
-                        <th>No</th>
-                        <th>Kode Sewa</th>
-                        <th>Mobil</th>
-                        <th>Tanggal Mulai</th>
-                        <th>Tanggal Selesai</th>
-                        <th>Status</th>
-                        <th>Aksi</th>
-                    </tr>
-                </thead>
+    <section class="content">
+        <div class="container-fluid">
 
-                <tbody>
-                    <?php if (!empty($dtsewa)) { ?>
-                        <?php $no = 1; ?>
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Riwayat Penyewaan</h5>
+                </div>
 
-                        <?php foreach ($dtsewa as $row) { ?>
-                            <tr>
-                                <td><?= $no++ ?></td>
+                <div class="card-body">
 
-                                <td>
-                                    <?= htmlspecialchars($row['kode_sewa']) ?>
-                                </td>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped table-hover">
 
-                                <td>
-                                    <?= htmlspecialchars($row['nm_mobil']) ?>
-                                </td>
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Kode Sewa</th>
+                                    <th>Tanggal Sewa</th>
+                                    <th>Waktu Pengambilan</th>
+                                    <th>Mobil yang Disewa</th>
+                                    <th>Status Sewa</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
 
-                                <td>
-                                    <?= date('d-m-Y', strtotime($row['tgl_mulai'])) ?>
-                                </td>
+                            <tbody>
+                                <?php if (!empty($dtsewa)) { ?>
+                                    <?php $no = 1; ?>
 
-                                <td>
-                                    <?= date('d-m-Y', strtotime($row['tgl_selesai'])) ?>
-                                </td>
+                                    <?php foreach ($dtsewa as $row) { ?>
+                                        <tr>
 
-                                <td>
-                                    <?php if ($row['status_sewa'] == 'Diajukan') { ?>
+                                            <td><?= $no++ ?></td>
 
-                                        <span class="badge badge-warning">
-                                            Menunggu Verifikasi Sewa
-                                        </span>
+                                            <td>
+                                                <?= $row['kode_sewa'] ?>
+                                            </td>
 
-                                    <?php } elseif ($row['status_sewa'] == 'Verifikasi') { ?>
+                                            <td>
+                                                <small>
+                                                    <b>Mulai:</b><br>
+                                                    <?= date('d M Y', strtotime($row['tgl_mulai'])) ?>
 
-                                        <?php if (empty($row['sttus_byr'])) { ?>
+                                                    <br><br>
 
-                                            <span class="badge badge-secondary">
-                                                Belum Dibayar
-                                            </span>
+                                                    <b>Selesai:</b><br>
+                                                    <?= date('d M Y', strtotime($row['tgl_selesai'])) ?>
+                                                </small>
+                                            </td>
 
-                                        <?php } elseif ($row['sttus_byr'] == 'Menunggu') { ?>
+                                            <td>
+                                                <?= !empty($row['waktu_pengambilan'])
+                                                    ? date('d M Y H:i', strtotime($row['waktu_pengambilan']))
+                                                    : '-' ?>
+                                            </td>
 
-                                            <span class="badge badge-warning">
-                                                Menunggu Verifikasi
-                                            </span>
+                                            <td>
+                                                <?= $row['no_plat'] ?> - <?= $row['nm_mobil'] ?>
+                                            </td>
 
-                                        <?php } elseif ($row['sttus_byr'] == 'Verifikasi') { ?>
+                                            <td>
+                                                <span class="badge badge-success">
+                                                    <?= $row['status_sewa'] ?>
+                                                </span>
+                                            </td>
 
-                                            <span class="badge badge-success">
-                                                Terverifikasi
-                                            </span>
+                                            <!-- Aksi -->
+                                            <td>
+                                                <?php if ($row['status_sewa'] == 'Verifikasi') { ?>
 
-                                        <?php } elseif ($row['sttus_byr'] == 'Ditolak') { ?>
+                                                    <a href="<?= base_url('Bayar_C/pembayaran/' . $row['kode_sewa']) ?>"
+                                                        class="btn btn-success btn-sm">
+                                                        <i class="fas fa-money-bill-wave"></i>
+                                                        Pembayaran
+                                                    </a>
 
-                                            <span class="badge badge-danger">
-                                                Ditolak
-                                            </span>
+                                                <?php } elseif ($row['status_sewa'] == 'DP') { ?>
 
-                                        <?php } ?>
+                                                    <button type="button" class="btn btn-secondary btn-sm" disabled>
+                                                        <i class="fas fa-lock"></i>
+                                                        Pembayaran
+                                                    </button>
 
+                                                    <br>
+
+                                                    <a href="<?= base_url('Bayar_C/pelunasan/' . $row['kode_sewa']) ?>"
+                                                        class="btn btn-danger btn-sm mt-1">
+                                                        <i class="fas fa-money-bill-wave"></i>
+                                                        Pelunasan
+                                                    </a>
+
+                                                <?php } elseif ($row['status_sewa'] == 'Lunas') { ?>
+
+                                                    <button type="button" class="btn btn-secondary btn-sm" disabled>
+                                                        <i class="fas fa-lock"></i>
+                                                        Pembayaran
+                                                    </button>
+
+                                                    <br>
+
+                                                    <button type="button" class="btn btn-secondary btn-sm mt-1" disabled>
+                                                        <i class="fas fa-lock"></i>
+                                                        Pelunasan
+                                                    </button>
+                                                <?php } ?>
+                                            </td>
+                                        </tr>
                                     <?php } ?>
-                                </td>
 
-                                <td>
-                                    <?php if ($row['status_sewa'] == 'Diajukan') { ?>
+                                <?php } else { ?>
 
-                                        <button type="button"
-                                            class="btn btn-secondary btn-sm" disabled>
-                                            Menunggu Verifikasi
-                                        </button>
+                                    <tr>
+                                        <td colspan="7" class="text-center">
+                                            Belum ada riwayat penyewaan.
+                                        </td>
+                                    </tr>
 
-                                    <?php } elseif ($row['status_sewa'] == 'Verifikasi') { ?>
+                                <?php } ?>
+                            </tbody>
 
-                                        <?php if (empty($row['sttus_byr'])) { ?>
+                        </table>
+                    </div>
 
-                                            <a href="<?= base_url('Bayar_C/pembayaran/' . $row['kode_sewa']) ?>"
-                                                class="btn btn-success btn-sm">
-                                                Pembayaran
+                </div>
+            </div>
 
-                                        <?php } elseif ($row['sttus_byr'] == 'Menunggu') { ?>
-
-                                            <button type="button"
-                                                class="btn btn-secondary btn-sm" disabled>
-                                                Menunggu Verifikasi
-                                            </button>
-
-                                        <?php } elseif ($row['sttus_byr'] == 'Verifikasi') { ?>
-
-                                            <button type="button"
-                                                class="btn btn-success btn-sm" disabled>
-                                                Terverifikasi
-                                            </button>
-
-                                        <?php } elseif ($row['sttus_byr'] == 'Ditolak') { ?>
-
-                                            <a href="<?= base_url('Bayar_C/pembayaran/' . $row['kode_sewa']) ?>"
-                                                class="btn btn-danger btn-sm">
-                                                Upload Ulang
-                                            </a>
-
-                                        <?php } ?>
-
-                                    <?php } ?>
-                                </td>
-                            </tr>
-                        <?php } ?>
-
-                    <?php } else { ?>
-
-                        <tr>
-                            <td colspan="7" class="text-center">
-                                Belum ada transaksi yang dapat dibayar.
-                            </td>
-                        </tr>
-
-                    <?php } ?>
-                </tbody>
-            </table>
         </div>
-    </div>
+    </section>
+
 </div>
