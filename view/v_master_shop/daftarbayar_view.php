@@ -98,8 +98,7 @@
 
                                             <a href="<?= base_url('Bayar_C/pembayaran/' . $row['kode_sewa']) ?>"
                                                 class="btn btn-success btn-sm">
-                                                Bayar
-                                            </a>
+                                                Pembayaran
 
                                         <?php } elseif ($row['sttus_byr'] == 'Menunggu') { ?>
 
