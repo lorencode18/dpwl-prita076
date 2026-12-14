@@ -141,8 +141,6 @@
                                     <select name="status_unit"
                                             class="form-control" required>
                                         <option value="">-- Pilih Status --</option>
-                                        <option value="Aktif">Aktif</option>
-                                        <option value="Tidak Aktif">Tidak Aktif</option>
                                         <option value="Tersedia">Tersedia</option>
                                         <option value="Tidak Tersedia">Tidak Tersedia</option>
                                     </select>
