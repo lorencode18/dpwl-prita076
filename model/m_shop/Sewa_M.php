@@ -231,14 +231,13 @@ class Sewa_M extends Model
         return $hasil;
     }
 
-    // Verifikasi transaksi oleh admin
     public function verifikasi($kode_sewa)
     {
         $sql = $this->db->prepare(
             "UPDATE sewa
-             SET status_sewa = 'Verifikasi'
-             WHERE kode_sewa = ?
-             AND status_sewa = 'Diajukan'"
+            SET status_sewa = 'Verifikasi'
+            WHERE kode_sewa = ?
+            AND status_sewa = 'Diajukan'"
         );
 
         $sql->bind_param("s", $kode_sewa);
@@ -246,6 +245,20 @@ class Sewa_M extends Model
 
         $hasil = $sql->affected_rows > 0;
         $sql->close();
+
+        if ($hasil) {
+            $sql = $this->db->prepare(
+                "UPDATE mobil
+                INNER JOIN pilih
+                    ON mobil.no_plat = pilih.no_plat
+                SET mobil.status_unit = 'Tidak Tersedia'
+                WHERE pilih.kode_sewa = ?"
+            );
+
+            $sql->bind_param("s", $kode_sewa);
+            $sql->execute();
+            $sql->close();
+        }
 
         return $hasil;
     }
