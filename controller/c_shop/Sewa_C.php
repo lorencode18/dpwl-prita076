@@ -259,42 +259,33 @@ class Sewa_C extends Controller
         }
     }
 
-    public function data_pembayaran()
+    public function data_bayar()
     {
-        $model = $this->load->model('m_shop/Bayar_M');
+        $info['nm_user'] = explode('@', $this->session->userdata('emailuser'))[0];
+        $model = $this->load->model('m_shop/Sewa_M');
+        $dt['dtbayar'] = $model->databayar();
 
-        $data['datapembayaran'] = $model->data_pembayaran_admin();
-
-        $data['nm_user'] = explode(
-            '@',
-            $this->session->userdata('emailuser')
-        )[0];
-
-        $this->load->view('layout/header', $data);
-        $this->load->view('layout/sidebar', $data);
-        $this->load->view('v_master/pembayaran_view', $data);
+        $this->load->view('layout/header');
+        $this->load->view('layout/sidebar', $info);
+        $this->load->view('v_master/databayar_view', $dt);
         $this->load->view('layout/footer');
     }
-
 
     public function verifikasi_pembayaran($kode_bayar)
     {
         $model = $this->load->model('m_shop/Bayar_M');
 
-        $hasil = $model->ubah_status_pembayaran(
-            $kode_bayar,
-            'Verifikasi'
-        );
+        $hasil = $model->ver_bayar($kode_bayar);
 
         if ($hasil) {
             echo "<script>
                 alert('Pembayaran berhasil diverifikasi!');
-                window.location.href = '" . base_url('Sewa_C/data_pembayaran') . "';
+                window.location.href = '" . base_url('Sewa_C/data_bayar') . "';
             </script>";
         } else {
             echo "<script>
                 alert('Verifikasi pembayaran gagal!');
-                window.location.href = '" . base_url('Sewa_C/data_pembayaran') . "';
+                window.location.href = '" . base_url('Sewa_C/data_bayar') . "';
             </script>";
         }
     }

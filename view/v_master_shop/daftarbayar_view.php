@@ -37,16 +37,19 @@
                             </thead>
 
                             <tbody>
-                                <?php if (!empty($dtsewa)) { ?>
+
+                                <?php if (!empty($dtsewa)) : ?>
+
                                     <?php $no = 1; ?>
 
-                                    <?php foreach ($dtsewa as $row) { ?>
+                                    <?php foreach ($dtsewa as $row) : ?>
+
                                         <tr>
 
                                             <td><?= $no++ ?></td>
 
                                             <td>
-                                                <?= $row['kode_sewa'] ?>
+                                                <?= htmlspecialchars($row['kode_sewa']) ?>
                                             </td>
 
                                             <td>
@@ -62,24 +65,50 @@
                                             </td>
 
                                             <td>
-                                                <?= !empty($row['waktu_pengambilan'])
-                                                    ? date('d M Y H:i', strtotime($row['waktu_pengambilan']))
+                                                <?= !empty($row['wkt_ambil'])
+                                                    ? date('d M Y H:i', strtotime($row['wkt_ambil']))
                                                     : '-' ?>
                                             </td>
 
                                             <td>
-                                                <?= $row['no_plat'] ?> - <?= $row['nm_mobil'] ?>
+                                                <?= htmlspecialchars($row['no_plat']) ?>
+                                                -
+                                                <?= htmlspecialchars($row['nm_mobil']) ?>
                                             </td>
 
+                                            <!-- Status Sewa -->
                                             <td>
-                                                <span class="badge badge-success">
-                                                    <?= $row['status_sewa'] ?>
-                                                </span>
+                                                <?php if ($row['status_sewa'] == 'Verifikasi') : ?>
+
+                                                    <span class="badge badge-success">
+                                                        Verifikasi
+                                                    </span>
+
+                                                <?php elseif ($row['status_sewa'] == 'DP') : ?>
+
+                                                    <span class="badge badge-success">
+                                                        DP
+                                                    </span>
+
+                                                <?php elseif ($row['status_sewa'] == 'Lunas') : ?>
+
+                                                    <span class="badge badge-success">
+                                                        Lunas
+                                                    </span>
+
+                                                <?php else : ?>
+
+                                                    <span class="badge badge-secondary">
+                                                        <?= htmlspecialchars($row['status_sewa']) ?>
+                                                    </span>
+
+                                                <?php endif; ?>
                                             </td>
 
                                             <!-- Aksi -->
                                             <td>
-                                                <?php if ($row['status_sewa'] == 'Verifikasi') { ?>
+
+                                                <?php if ($row['status_sewa'] == 'Verifikasi') : ?>
 
                                                     <a href="<?= base_url('Bayar_C/pembayaran/' . $row['kode_sewa']) ?>"
                                                         class="btn btn-success btn-sm">
@@ -87,40 +116,50 @@
                                                         Pembayaran
                                                     </a>
 
-                                                <?php } elseif ($row['status_sewa'] == 'DP') { ?>
+                                                <?php elseif ($row['status_sewa'] == 'DP') : ?>
 
-                                                    <button type="button" class="btn btn-secondary btn-sm" disabled>
+                                                    <button type="button"
+                                                        class="btn btn-secondary btn-sm"
+                                                        disabled>
                                                         <i class="fas fa-lock"></i>
                                                         Pembayaran
                                                     </button>
 
-                                                    <br>
+                                                    <br><br>
 
                                                     <a href="<?= base_url('Bayar_C/pelunasan/' . $row['kode_sewa']) ?>"
-                                                        class="btn btn-danger btn-sm mt-1">
+                                                        class="btn btn-danger btn-sm">
                                                         <i class="fas fa-money-bill-wave"></i>
                                                         Pelunasan
                                                     </a>
 
-                                                <?php } elseif ($row['status_sewa'] == 'Lunas') { ?>
+                                                <?php elseif ($row['status_sewa'] == 'Lunas') : ?>
 
-                                                    <button type="button" class="btn btn-secondary btn-sm" disabled>
+                                                    <button type="button"
+                                                        class="btn btn-secondary btn-sm"
+                                                        disabled>
                                                         <i class="fas fa-lock"></i>
                                                         Pembayaran
                                                     </button>
 
-                                                    <br>
+                                                    <br><br>
 
-                                                    <button type="button" class="btn btn-secondary btn-sm mt-1" disabled>
+                                                    <button type="button"
+                                                        class="btn btn-secondary btn-sm"
+                                                        disabled>
                                                         <i class="fas fa-lock"></i>
                                                         Pelunasan
                                                     </button>
-                                                <?php } ?>
-                                            </td>
-                                        </tr>
-                                    <?php } ?>
 
-                                <?php } else { ?>
+                                                <?php endif; ?>
+
+                                            </td>
+
+                                        </tr>
+
+                                    <?php endforeach; ?>
+
+                                <?php else : ?>
 
                                     <tr>
                                         <td colspan="7" class="text-center">
@@ -128,7 +167,8 @@
                                         </td>
                                     </tr>
 
-                                <?php } ?>
+                                <?php endif; ?>
+
                             </tbody>
 
                         </table>

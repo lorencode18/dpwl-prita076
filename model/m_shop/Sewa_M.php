@@ -270,40 +270,94 @@ class Sewa_M extends Model
     }
 
 
-    // Mengambil daftar transaksi untuk admin
-    public function data_sewa_admin()
+    public function databayar()
     {
-        $sql = $this->db->prepare(
-            "SELECT
-                s.kode_sewa,
-                s.tgl_mulai,
-                s.tgl_selesai,
-                s.wkt_ambil,
-                s.status_sewa,
-                s.user_plg,
-                GROUP_CONCAT(
-                    CONCAT(m.no_plat, ' - ', m.nm_mobil)
-                    SEPARATOR ', '
-                ) AS mobil_disewa
-            FROM sewa s
-            INNER JOIN pilih p
-                ON s.kode_sewa = p.kode_sewa
-            INNER JOIN mobil m
-                ON p.no_plat = m.no_plat
-            WHERE s.status_sewa IN ('Diajukan', 'Verifikasi')
-            GROUP BY
-                s.kode_sewa,
-                s.tgl_mulai,
-                s.tgl_selesai,
-                s.wkt_ambil,
-                s.status_sewa,
-                s.user_plg
-            ORDER BY s.tgl_mulai DESC"
-        );
+        $sql = "SELECT
+            b.kode_bayar,
+            b.tgl_wkt_byr,
+            b.ft_byr,
+            b.mtode_byr,
+            b.jns_byr,
+            b.nominal,
+            b.sttus_byr,
+            b.tgl_wkt_ver,
+            s.kode_sewa,
+            s.tgl_mulai,
+            s.tgl_selesai,
+            s.wkt_ambil,
+            s.status_sewa,
+            p.nm_lngkp076 AS nm_lngkp,
+            p.no_hp076 AS no_hp,
+            GROUP_CONCAT(
+                DISTINCT CONCAT(pi.no_plat, ' - ', m.nm_mobil)
+                SEPARATOR '<br>'
+            ) AS daftar_mobil,
+            SUM(pi.hrg_sewa * pi.n_hari) AS total_sewa,
+            SUM(pi.hrg_sewa * pi.n_hari) * 0.30 AS dp,
+            SUM(pi.hrg_sewa * pi.n_hari) * 0.70 AS sisa
+        FROM bayar b
+        JOIN sewa s
+            ON b.kode_sewa = s.kode_sewa
+        JOIN penyewa p
+            ON s.user_plg = p.user_plg076
+        JOIN pilih pi
+            ON s.kode_sewa = pi.kode_sewa
+        JOIN mobil m
+            ON pi.no_plat = m.no_plat
+        GROUP BY
+            b.kode_bayar,
+            b.tgl_wkt_byr,
+            b.ft_byr,
+            b.mtode_byr,
+            b.jns_byr,
+            b.nominal,
+            b.sttus_byr,
+            b.tgl_wkt_ver,
+            s.kode_sewa,
+            s.tgl_mulai,
+            s.tgl_selesai,
+            s.wkt_ambil,
+            s.status_sewa,
+            p.nm_lngkp076,
+            p.no_hp076
+        ORDER BY b.kode_bayar DESC";
 
-        $sql->execute();
+        $hasil = $this->db->query($sql);
 
-        return $sql->get_result()->fetch_all(MYSQLI_ASSOC);
+        if (!$hasil) {
+            die("Query pembayaran gagal: " . $this->db->error);
+        }
+
+        return $hasil->fetch_all(MYSQLI_ASSOC);
     }
 
+    public function data_sewa_admin()
+    {
+        $sql = "SELECT
+                    sewa.kode_sewa,
+                    sewa.tgl_mulai,
+                    sewa.tgl_selesai,
+                    sewa.wkt_ambil,
+                    sewa.status_sewa,
+                    sewa.user_plg,
+                    penyewa.nm_lngkp076,
+                    penyewa.no_hp076,
+                    pilih.no_plat,
+                    pilih.hrg_sewa,
+                    pilih.n_hari,
+                    mobil.nm_mobil
+                FROM sewa
+                INNER JOIN penyewa
+                    ON sewa.user_plg = penyewa.user_plg076
+                INNER JOIN pilih
+                    ON sewa.kode_sewa = pilih.kode_sewa
+                INNER JOIN mobil
+                    ON pilih.no_plat = mobil.no_plat
+                WHERE sewa.status_sewa != 'Keranjang'
+                ORDER BY sewa.kode_sewa DESC";
+
+        $hasil = $this->db->query($sql);
+
+        return $hasil->fetch_all(MYSQLI_ASSOC);
+    }
 }

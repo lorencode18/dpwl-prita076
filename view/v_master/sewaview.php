@@ -1,5 +1,6 @@
 
 <div class="content-wrapper">
+
     <section class="content-header">
         <div class="container-fluid">
             <h1>DATA SEWA</h1>
@@ -8,13 +9,16 @@
 
     <section class="content">
         <div class="container-fluid">
+
             <div class="card">
                 <div class="card-header">
                     <h3 class="card-title">Daftar Transaksi Sewa</h3>
                 </div>
 
                 <div class="card-body table-responsive">
+
                     <table class="table table-bordered table-striped">
+
                         <thead>
                             <tr>
                                 <th>No.</th>
@@ -29,12 +33,18 @@
                         </thead>
 
                         <tbody>
+
                             <?php if (!empty($datasewa)) : ?>
+
                                 <?php $no = 1; ?>
 
                                 <?php foreach ($datasewa as $row) : ?>
+
                                     <tr>
-                                        <td><?= $no++; ?></td>
+
+                                        <td>
+                                            <?= $no++; ?>
+                                        </td>
 
                                         <td>
                                             <?= htmlspecialchars($row['kode_sewa']); ?>
@@ -43,6 +53,7 @@
                                         <td>
                                             <strong>Mulai:</strong><br>
                                             <?= htmlspecialchars($row['tgl_mulai']); ?>
+
                                             <br><br>
 
                                             <strong>Selesai:</strong><br>
@@ -54,26 +65,35 @@
                                         </td>
 
                                         <td>
-                                            <?= htmlspecialchars($row['user_plg']); ?>
+                                            <?= htmlspecialchars($row['nm_lngkp076']); ?>
+                                            <br>
+                                            <?= htmlspecialchars($row['no_hp076']); ?>
                                         </td>
 
                                         <td>
-                                            <?= htmlspecialchars($row['mobil_disewa']); ?>
+                                            <?= htmlspecialchars($row['no_plat'] . ' - ' . $row['nm_mobil']); ?>
                                         </td>
 
                                         <td>
+
                                             <?php if ($row['status_sewa'] == 'Diajukan') : ?>
+
                                                 <span class="badge badge-warning">
                                                     Diajukan
                                                 </span>
+
                                             <?php else : ?>
+
                                                 <span class="badge badge-success">
                                                     Verifikasi
                                                 </span>
+
                                             <?php endif; ?>
+
                                         </td>
 
                                         <td>
+
                                             <?php if ($row['status_sewa'] == 'Diajukan') : ?>
 
                                                 <a href="<?= base_url('Sewa_C/verifikasi/' . urlencode($row['kode_sewa'])); ?>"
@@ -82,6 +102,7 @@
 
                                                     <i class="fa fa-check"></i>
                                                     Verifikasi
+
                                                 </a>
 
                                             <?php elseif ($row['status_sewa'] == 'Verifikasi') : ?>
@@ -92,11 +113,15 @@
 
                                                     <i class="fa fa-times"></i>
                                                     Batal Verifikasi
+
                                                 </a>
 
                                             <?php endif; ?>
+
                                         </td>
+
                                     </tr>
+
                                 <?php endforeach; ?>
 
                             <?php else : ?>
@@ -108,10 +133,15 @@
                                 </tr>
 
                             <?php endif; ?>
+
                         </tbody>
+
                     </table>
+
                 </div>
             </div>
+
         </div>
     </section>
+
 </div>
